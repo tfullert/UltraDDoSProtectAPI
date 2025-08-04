@@ -1,0 +1,291 @@
+{
+	"info": {
+		"_postman_id": "96cb8781-18d8-4b7b-a3b4-80ac9fa017a2",
+		"name": "UltraDDoS Protect API",
+		"description": "If you want to build additional API calls, the best approach is to use [Apollo Graph](https://federation-service.neusec.biz/) to construct your query/mutation and variables and then copy them into your POST request here in Postman.\n\nAuthorization is defined in the collection and is inherited by Folders & API calls that you add. The Client_ID and Client_Secret are defined in the _UltraDDoS Protect API_ Environment and should be sanitized when exporting the environment but always double-check before sharing the collection/environment.\n\nCreate categories for different groups of API calls (ex: Proxy, Events, etc.). Any collection specific variables should be defined at the collection level. Sensitive data (secrets) should be defined in the environment.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "269716"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "My User Details",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query User {\r\n    user {\r\n        createdAt\r\n        email\r\n        enabled\r\n        firstName\r\n        id\r\n        jobTitle\r\n        lastLogin\r\n        lastName\r\n        mobile\r\n        phone\r\n        roles\r\n        updatedAt\r\n        userName\r\n    }\r\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Users",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query Company($filter: CompanyFilterInput, $page: UnsignedInt32!, $usersFilter2: CompanyUsersFilterInput) {\r\n  company(filter: $filter) {\r\n    dName\r\n    users(page: $page, filter: $usersFilter2) {\r\n      results {\r\n        id\r\n        email\r\n        enabled\r\n      }\r\n    }\r\n  }\r\n}",
+								"variables": "{\r\n  \"filter\": {\r\n    \"dName\": \"{{company}}\"\r\n  },\r\n  \"page\": 1,\r\n  \"usersFilter2\": {\r\n    \"includeDisabled\": true\r\n  }\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation CreateUser($input: CreateUserInput!) {\r\n  createUser(input: $input) {\r\n    user {\r\n      createdAt\r\n      id\r\n      email\r\n      firstName\r\n      lastName\r\n      roles\r\n      userName\r\n    }\r\n  }\r\n}",
+								"variables": "{\r\n  \"input\": {\r\n    \"company\": \"{{company}}\",\r\n    \"email\": \"[EMAIL_ADDRESS]\",\r\n    \"firstName\": \"[FIRST_NAME]\",\r\n    \"lastName\": \"[LAST_NAME]\",\r\n    \"roles\": \"[PRIMARY_ADMIN|READ_ONLY|TECHNICAL_USER]\",\r\n    \"mobile\": \"[111-222-3333]\",\r\n    \"jobTitle\": \"[JOB_TITLE]\"\r\n  }\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation Mutation($input: UpdateUserInput!) {\r\n  updateUser(input: $input) {\r\n    user {\r\n      userName\r\n      firstName\r\n      lastName\r\n    }\r\n  }\r\n}",
+								"variables": "{\r\n  \"input\": {\r\n    \"id\": \"{{user_id}}\",\r\n    \"email\": \"[EMAIL_ADDRESS]\",\r\n    \"firstName\": \"[FIRST_NAME]\",\r\n    \"lastName\": \"[LAST_NAME]\",\r\n    \"roles\": \"[PRIMARY_ADMIN|READ_ONLY|TECHNICAL_USER]\",\r\n    \"mobile\": \"[111-222-3333]\",\r\n    \"jobTitle\": \"[JOB_TITLE]\"\r\n  }\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation Mutation($input: DeleteUserInput!) {\r\n  deleteUser(input: $input) {\r\n    deletedUserID\r\n  }\r\n}",
+								"variables": "{\r\n  \"input\": {\r\n    \"id\": \"{{user_id}}\"\r\n  }\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Mutation calls to manage UltraDDoS Protect account users. The following API calls are supported:\n\n- My User Details: Lists all the details for the user associated with the API key/secret.\n    \n- List Users: Lists all users in the current _company_ account.\n    \n- Create User: Creates a user in the current _company_ account.\n    \n- Update User: Updates a user's information by _user_id_.\n    \n- Delete User: Deletes a user by _user_id_."
+		},
+		{
+			"name": "Proxies",
+			"item": [
+				{
+					"name": "List Proxies",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query Query($filter: ProxyFilterInput) {\r\n  company {\r\n    proxies(filter: $filter) {\r\n      id\r\n      ip {\r\n        string\r\n      }\r\n      name\r\n      ipVersion\r\n      createdAt\r\n      vServerStatus {\r\n        currentState\r\n        port\r\n        protocol\r\n      }\r\n      vServers {\r\n        port\r\n        protocol\r\n        certificateBindings {\r\n          certificateID\r\n          sni\r\n        }\r\n        xffHeader\r\n        tlsOptions {\r\n          commonName\r\n          ciphers\r\n          hstsMaxAge\r\n        }\r\n      }\r\n    }\r\n  }\r\n}",
+								"variables": "{\r\n  \"filter\": {\r\n    \"includeDeleted\": false\r\n  }\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Events",
+			"item": [
+				{
+					"name": "Get Events",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query Company($filter: CompanyFilterInput, $from: Time!, $to: Time) {\r\n  company(filter: $filter) {\r\n    events(from: $from, to: $to) {\r\n      results {\r\n        id\r\n        start\r\n      }\r\n    }\r\n  }\r\n}",
+								"variables": "{\r\n  \"filter\": {\r\n    \"dName\": \"{{company}}\"\r\n  },\r\n  \"from\": \"{{start_date_iso_8601}}\",\r\n  \"to\": \"{{end_date_iso_8601}}\"\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "oauth2",
+		"oauth2": [
+			{
+				"key": "clientSecret",
+				"value": "{{Client_Secret}}",
+				"type": "string"
+			},
+			{
+				"key": "clientId",
+				"value": "{{Client_ID}}",
+				"type": "string"
+			},
+			{
+				"key": "tokenRequestParams",
+				"value": [
+					{
+						"key": "audience",
+						"value": "https://api.appsecportal.com/",
+						"enabled": true,
+						"send_as": "request_body"
+					}
+				],
+				"type": "any"
+			},
+			{
+				"key": "client_authentication",
+				"value": "header",
+				"type": "string"
+			},
+			{
+				"key": "accessTokenUrl",
+				"value": "https://auth.appsecportal.com/oauth/token",
+				"type": "string"
+			},
+			{
+				"key": "grant_type",
+				"value": "client_credentials",
+				"type": "string"
+			},
+			{
+				"key": "tokenName",
+				"value": "UltraDDoS Protect Token",
+				"type": "string"
+			},
+			{
+				"key": "addTokenTo",
+				"value": "header",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "user_id",
+			"value": "[USER_ID FROM LIST USERS]",
+			"type": "string"
+		},
+		{
+			"key": "base_url",
+			"value": "https://api.appsecportal.com",
+			"type": "string"
+		},
+		{
+			"key": "start_date_iso_8601",
+			"value": "2025-07-10T00:00:00Z",
+			"type": "string"
+		},
+		{
+			"key": "end_date_iso_8601",
+			"value": "2025-07-20T00:00:00Z",
+			"type": "string"
+		}
+	]
+}
